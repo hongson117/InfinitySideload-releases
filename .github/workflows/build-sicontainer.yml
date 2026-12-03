@@ -293,6 +293,15 @@ jobs:
           fi
           test -f "$APP/PlugIns/SIContainerWidget.appex/SIContainerWidget"
           xcrun strip -x "$APP/PlugIns/SIContainerWidget.appex/SIContainerWidget"
+          SHARE_APPEX=build/Build/Products/Release-iphoneos/SIContainerShareExtension.appex
+          if [[ -d "$SHARE_APPEX" && ! -d "$APP/PlugIns/SIContainerShareExtension.appex" ]]; then
+            mkdir -p "$APP/PlugIns"
+            cp -R "$SHARE_APPEX" "$APP/PlugIns/SIContainerShareExtension.appex"
+          fi
+          if [[ -f "$APP/PlugIns/SIContainerShareExtension.appex/SIContainerShareExtension" ]]; then
+            xcrun strip -x "$APP/PlugIns/SIContainerShareExtension.appex/SIContainerShareExtension"
+            /usr/libexec/PlistBuddy -c "Add :ISLGitSHA string ${SOURCE_SHA:0:7}" "$APP/PlugIns/SIContainerShareExtension.appex/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :ISLGitSHA ${SOURCE_SHA:0:7}" "$APP/PlugIns/SIContainerShareExtension.appex/Info.plist"
+          fi
           if [[ -f ios/SICCertBridge/SICCertBridge.m ]]; then
             CERT_BRIDGE_FW=build/Build/Products/Release-iphoneos/SICCertBridge.framework
             if [[ -d "$CERT_BRIDGE_FW" && ! -d "$APP/Frameworks/SICCertBridge.framework" ]]; then
