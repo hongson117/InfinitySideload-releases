@@ -9,7 +9,7 @@
 set -eu
 
 REPO="hongson117/InfinitySideload-releases"
-TAG="v0.1.0-b1084"
+TAG="v0.1.0-b1085"
 SHA256="45f04c90fba95fc5d327e6902edff3e974273c9f45e4e0e156b75d45ac320baf"
 SIZE=10241040
 UNSET_MARKER="UNSET_""SHA256"
