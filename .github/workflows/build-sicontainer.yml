@@ -268,6 +268,9 @@ jobs:
           ) >/tmp/macho-smoke.log 2>&1 || { echo 'Native Mach-O preparation check failed; private diagnostics were not uploaded.'; exit 1; }
       - name: Build unsigned SIContainerRunner1, SIContainerRunner2, and SIContainer
         run: |
+          if [[ -f ios/SICZaloShareExtension/SICZaloShareViewController.m ]]; then
+            xcodebuild -project SIContainer.xcodeproj -scheme SICZaloShareExtension -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CURRENT_PROJECT_VERSION="$BUILD_NUMBER" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build >/tmp/zaloshare-build.log 2>&1 || { grep -E "error:|xcodebuild:" /tmp/zaloshare-build.log | tail -n 20 || true; echo 'SICZaloShareExtension build failed.'; exit 1; }
+          fi
           xcodebuild -project SIContainer.xcodeproj -scheme SIContainerRunner1 -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CURRENT_PROJECT_VERSION="$BUILD_NUMBER" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build >/tmp/runner1-build.log 2>&1 || { grep -E "error:|xcodebuild:" /tmp/runner1-build.log | tail -n 20 || true; echo 'Runner1 build failed.'; exit 1; }
           xcodebuild -project SIContainer.xcodeproj -scheme SIContainerRunner2 -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CURRENT_PROJECT_VERSION="$BUILD_NUMBER" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build >/tmp/runner2-build.log 2>&1 || { grep -E "error:|xcodebuild:" /tmp/runner2-build.log | tail -n 20 || true; echo 'Runner2 build failed.'; exit 1; }
           xcodebuild -project SIContainer.xcodeproj -scheme SIContainer -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CURRENT_PROJECT_VERSION="$BUILD_NUMBER" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build >/tmp/app-build.log 2>&1 || { grep -E "error:|xcodebuild:" /tmp/app-build.log | tail -n 20 || true; echo 'Main app build failed.'; exit 1; }
@@ -299,6 +302,16 @@ jobs:
             test -f "$APP/Frameworks/SICCertBridge.framework/SICCertBridge"
             rm -rf "$APP/Frameworks/SICCertBridge.framework/Headers" "$APP/Frameworks/SICCertBridge.framework/Modules"
             xcrun strip -x "$APP/Frameworks/SICCertBridge.framework/SICCertBridge"
+          fi
+          ZALO_SHARE_APPEX=build/Build/Products/Release-iphoneos/SICZaloShareExtension.appex
+          if [[ -d "$ZALO_SHARE_APPEX" ]]; then
+            test -f "$ZALO_SHARE_APPEX/SICZaloShareExtension"
+            xcrun strip -x "$ZALO_SHARE_APPEX/SICZaloShareExtension"
+            rm -rf /tmp/zalo-share-stage
+            mkdir -p /tmp/zalo-share-stage
+            cp -R "$ZALO_SHARE_APPEX" /tmp/zalo-share-stage/SICZaloShareExtension.appex
+            (cd /tmp/zalo-share-stage && zip -qry "$GITHUB_WORKSPACE/$APP/SICZaloShareExtension.zip" SICZaloShareExtension.appex)
+            test -f "$APP/SICZaloShareExtension.zip"
           fi
           /usr/libexec/PlistBuddy -c "Add :ISLGitSHA string ${SOURCE_SHA:0:7}" "$APP/PlugIns/SIContainerWidget.appex/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :ISLGitSHA ${SOURCE_SHA:0:7}" "$APP/PlugIns/SIContainerWidget.appex/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :ISLGitSHA ${SOURCE_SHA:0:7}" "$APP/Info.plist"
