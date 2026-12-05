@@ -3,10 +3,10 @@
   "apps": {
     "sicontainer": {
       "version": "0.1.0",
-      "build": "1091",
-      "url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1091/Sideload.ipa",
-      "sha256": "5348c62cda0abf986039906bf206fc622ec810f025e69665c9ec0f7dede3501b",
-      "bytes": 19502667
+      "build": "1092",
+      "url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1092/Sideload.ipa",
+      "sha256": "5efb29b8e266d97b6187c5f1f60861b968a599aec8c81794c1f708545c01a2fd",
+      "bytes": 19504229
     }
   }
 }
