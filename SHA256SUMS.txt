@@ -1,2 +1,3 @@
-9d3592185408af13e07bd3a139c5b16709e715ec4256b858633f9dbb1e15c48d  isl-macos-universal.zip
-f47661aca55a36125a8d7ede375f5ac7ccf3b887abb9f4af98b7c81f9cf17772  isl-windows.zip
+5448103a06cde36fb1ddb60ab914f62d6a73b9a7e6fcecbaf8303e36aa50d237  isl-linux-x86_64.tar.gz
+37a12227b59b3294b5981481e92eb73a7e45be908fee8cc584ca67fc5019f563  isl-macos-universal.zip
+85c70da16a4bbed7b4f3e2a7e9bb188acc12e3f9aec0eebe84cd2f1589da86f0  isl-windows.zip

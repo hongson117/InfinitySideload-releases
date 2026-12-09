@@ -5,11 +5,12 @@
 | Tải bản mới nhất | Liên kết |
 | :--- | :--- |
 | **Cài trực tiếp trên iPhone/iPad không cần PC (iOS 27+ · Open Minis)** | [**Xem hướng dẫn & Prompt nhờ AI chỉ từng bước (`OPEN-MINIS.md`)**](https://github.com/hongson117/InfinitySideload-releases/blob/main/OPEN-MINIS.md) · [`install.sh`](https://raw.githubusercontent.com/hongson117/InfinitySideload-releases/main/install.sh) |
-| Bộ cài USB Windows — gói 1069 | [Tải `isl-windows.zip`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/isl-windows.zip) |
-| Bộ cài USB macOS — gói 1069, Intel / Apple Silicon | [Tải `isl-macos-universal.zip`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/isl-macos-universal.zip) |
-| Ứng dụng chính (`v0.1.0-b1076`) | [Tải `Sideload.ipa`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/Sideload.ipa) |
-| Bộ chạy 1 (`v0.1.0-b1076`) | [Tải `SideloadRunner1.ipa`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/SideloadRunner1.ipa) |
-| Bộ chạy 2 (`v0.1.0-b1076`) | [Tải `SideloadRunner2.ipa`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/SideloadRunner2.ipa) |
+| Bộ cài USB Windows — gói 1094 (x64) | [Tải `isl-windows.zip`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/isl-windows.zip) |
+| Bộ cài USB macOS — gói 1094 (Intel / Apple Silicon) | [Tải `isl-macos-universal.zip`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/isl-macos-universal.zip) |
+| Bộ cài USB Linux — gói 1094 (`x86_64`) | [Tải `isl-linux-x86_64.tar.gz`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/isl-linux-x86_64.tar.gz) |
+| Ứng dụng chính (`v0.1.0-b1094`) | [Tải `Sideload.ipa`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/Sideload.ipa) |
+| Bộ chạy 1 (`v0.1.0-b1094`) | [Tải `SideloadRunner1.ipa`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/SideloadRunner1.ipa) |
+| Bộ chạy 2 (`v0.1.0-b1094`) | [Tải `SideloadRunner2.ipa`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/SideloadRunner2.ipa) |
 | Bộ cài mồi tĩnh cho Open Minis (`aarch64`) | [Tải `isl-boot-aarch64`](https://github.com/hongson117/InfinitySideload-releases/releases/latest/download/isl-boot-aarch64) |
 
 **Lưu ý về “Source code (zip / tar.gz)” trên GitHub Releases:** GitHub tự tạo hai liên kết này từ nội dung kho phân phối công khai tại tag phát hành. Chúng không phải mã nguồn ứng dụng trong kho Private. Để cài đặt, chọn các gói tải trong bảng trên.
