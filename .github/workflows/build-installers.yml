@@ -61,7 +61,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $package = New-Item -ItemType Directory -Path out/isl-windows
-          Copy-Item windows/target/release/isl-cli.exe,windows/Cai-iSideload.bat,windows/Kiem-tra-goi.ps1 -Destination $package
+          Copy-Item windows/target/release/isl-cli.exe,windows/Cai-iSideload.bat,windows/Kiem-tra-goi.ps1,windows/Fix-Lockdown-Windows.bat,installer-common/Loopback.conf -Destination $package
           Copy-Item windows/README.md -Destination (Join-Path $package 'HUONG-DAN.md')
           $releaseInput = New-Item -ItemType Directory -Path out/release-input
           gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --pattern Sideload.ipa --pattern SHA256SUMS.txt --pattern BUILD-SOURCE.json --dir $releaseInput.FullName
@@ -145,7 +145,7 @@ jobs:
           else
             echo 'Intel execution unavailable on this runner; both slices verified by lipo.'
           fi
-          cp macos/Cai-iSideload.command macos/README-VI.txt out/iSideload-macOS/
+          cp macos/Cai-iSideload.command macos/README-VI.txt installer-common/Loopback.conf out/iSideload-macOS/
           chmod 755 out/iSideload-macOS/Cai-iSideload.command out/iSideload-macOS/isl-mac
           bash -n out/iSideload-macOS/Cai-iSideload.command
           mkdir -p out/release-input
@@ -155,7 +155,7 @@ jobs:
           echo "${EXPECTED_SHA}  out/iSideload-macOS/Sideload.ipa" | shasum -a 256 -c -
           python3 scripts/verify_installer_app.py out/iSideload-macOS --tag "$RELEASE_TAG" --platform macos-universal --installer-source "$(git rev-parse HEAD)"
           python3 scripts/generate_notices.py --manifest-path macos/Cargo.toml --platform aarch64-apple-darwin --output out/iSideload-macOS/ThirdPartyNotices.txt
-          (cd out/iSideload-macOS && shasum -a 256 isl-mac Sideload.ipa Cai-iSideload.command README-VI.txt ThirdPartyNotices.txt BUILD-SOURCE.json INSTALLER-BUILD.json > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
+          (cd out/iSideload-macOS && shasum -a 256 isl-mac Sideload.ipa Cai-iSideload.command README-VI.txt Loopback.conf ThirdPartyNotices.txt BUILD-SOURCE.json INSTALLER-BUILD.json > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
           ditto -c -k --keepParent out/iSideload-macOS isl-macos-universal.zip
           shasum -a 256 isl-macos-universal.zip > SHA256SUMS-macos.txt
       - uses: actions/upload-artifact@v4
@@ -208,7 +208,7 @@ jobs:
           mkdir -p out/iSideload-Linux
           cp linux/target/release/isl-linux out/iSideload-Linux/isl-linux
           tr -d '\r' < linux/Cai-iSideload.sh > out/iSideload-Linux/Cai-iSideload.sh
-          cp linux/README-VI.txt out/iSideload-Linux/README-VI.txt
+          cp linux/README-VI.txt installer-common/Loopback.conf out/iSideload-Linux/
           chmod 755 out/iSideload-Linux/isl-linux out/iSideload-Linux/Cai-iSideload.sh
           bash -n out/iSideload-Linux/Cai-iSideload.sh
           mkdir -p out/release-input
@@ -218,7 +218,7 @@ jobs:
           echo "${EXPECTED_SHA}  out/iSideload-Linux/Sideload.ipa" | sha256sum -c -
           python3 scripts/verify_installer_app.py out/iSideload-Linux --tag "$RELEASE_TAG" --platform linux-x86_64 --installer-source "$(git rev-parse HEAD)"
           python3 scripts/generate_notices.py --manifest-path linux/Cargo.toml --platform x86_64-unknown-linux-gnu --output out/iSideload-Linux/ThirdPartyNotices.txt
-          (cd out/iSideload-Linux && sha256sum isl-linux Sideload.ipa Cai-iSideload.sh README-VI.txt ThirdPartyNotices.txt BUILD-SOURCE.json INSTALLER-BUILD.json > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          (cd out/iSideload-Linux && sha256sum isl-linux Sideload.ipa Cai-iSideload.sh README-VI.txt Loopback.conf ThirdPartyNotices.txt BUILD-SOURCE.json INSTALLER-BUILD.json > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
           tar -czf isl-linux-x86_64.tar.gz -C out iSideload-Linux
           sha256sum isl-linux-x86_64.tar.gz > SHA256SUMS-linux.txt
       - uses: actions/upload-artifact@v4
