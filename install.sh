@@ -9,9 +9,9 @@
 set -eu
 
 REPO="hongson117/InfinitySideload-releases"
-TAG="v0.1.0-b1104"
-SHA256="c57fb5aaaa89a612809988c99d08294574783ce1e1c19afec4159d5c908675f6"
-SIZE=10372232
+TAG="v0.1.0-b1105"
+SHA256="177f835f022741ca4dc564280b710e9a83c8f1318947a5d0cecec814768fc486"
+SIZE=10437768
 UNSET_MARKER="UNSET_""SHA256"
 
 SOURCES="https://github.com/$REPO/releases/download/$TAG/isl-boot-aarch64
