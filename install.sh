@@ -1,7 +1,8 @@
 #!/bin/sh
-# Cài đặt ∞Sideload trực tiếp trên iPhone/iPad (iOS 27+) không cần máy tính qua Open Minis.
+# Cài đặt ∞Sideload trực tiếp trên iPhone/iPad (iOS 27+) không cần máy tính qua Open Minis / a-Shell mini.
+# Hỗ trợ 0-VPN (Wi-Fi / 5G + Điểm truy cập cá nhân) và dự phòng WireGuard (Loopback.conf).
 #
-# Cách chạy trong Terminal của Open Minis (1.16+) với LocalDevVPN:
+# Cách chạy trong Terminal của Open Minis (1.16+):
 #   wget -qO- https://raw.githubusercontent.com/hongson117/InfinitySideload-releases/main/install.sh | sh
 #
 # Dự phòng qua CDN jsDelivr (nếu mạng chặn raw.githubusercontent.com):
@@ -9,9 +10,9 @@
 set -eu
 
 REPO="hongson117/InfinitySideload-releases"
-TAG="v0.1.0-b1105"
-SHA256="177f835f022741ca4dc564280b710e9a83c8f1318947a5d0cecec814768fc486"
-SIZE=10437768
+TAG="v0.1.0-b1106"
+SHA256="30c89d849dbd89b32de71911b92de77b255fa0b8b8279e0806daaa6cd8db3295"
+SIZE=10306680
 UNSET_MARKER="UNSET_""SHA256"
 
 SOURCES="https://github.com/$REPO/releases/download/$TAG/isl-boot-aarch64
@@ -69,7 +70,7 @@ else
   done
   if [ -z "$got" ]; then
     rm -f "$BIN.part"
-    say_fail "Không tải được isl-boot hoặc mã SHA-256 không khớp. Hãy kiểm tra kết nối mạng (tạm tắt LocalDevVPN nếu đang mất mạng rồi chạy lại)."
+    say_fail "Không tải được isl-boot hoặc mã SHA-256 không khớp. Hãy kiểm tra kết nối mạng (tạm tắt VPN nếu đang mất mạng rồi chạy lại)."
   fi
   chmod 755 "$BIN.part"
   mv "$BIN.part" "$BIN"
