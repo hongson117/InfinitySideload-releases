@@ -1,19 +1,19 @@
 {
-  "version": "v0.1.0-b1108",
+  "version": "v0.1.0-b1109",
   "app_version": "0.1.0",
-  "app_build": "1108",
+  "app_build": "1109",
   "packages": {
     "windows": {
       "file": "isl-windows.zip",
-      "sha256": "82073a176025e9432c31ae6be9a1a397c6f880c888789cb1b9b10580a4eb44ab",
-      "bytes": 22561007,
-      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1108/isl-windows.zip"
+      "sha256": "ff72525c09ae440be21f3666dd79ebe2eecfdd7dab5c79c914f19d5678521dec",
+      "bytes": 23565207,
+      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1109/isl-windows.zip"
     },
     "macos": {
       "file": "isl-macos-universal.zip",
-      "sha256": "6a1c247b62c8cf9d8cf2bc2df704044724114eefe729af82e3d547f0d66830cf",
-      "bytes": 25859605,
-      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1108/isl-macos-universal.zip"
+      "sha256": "218431ae03b45c68b51dfa0a0170a419bb076e3138d1a395a07eb81d0061f574",
+      "bytes": 26863188,
+      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1109/isl-macos-universal.zip"
     },
     "open_minis": {
       "min_ios": "27.0",
@@ -29,12 +29,12 @@
     },
     "linux": {
       "file": "isl-linux-x86_64.tar.gz",
-      "sha256": "88af2c125d5cfd17ff49212039f47511610a42590fdcc33850adc4fdd9c51f02",
-      "bytes": 22581620,
-      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1108/isl-linux-x86_64.tar.gz"
+      "sha256": "504e061f18e892ce5e0a3b92b05f957993bc2057a6038d1fc941363d162ec1d8",
+      "bytes": 23584485,
+      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1109/isl-linux-x86_64.tar.gz"
     }
   },
   "self_update_feed": "https://raw.githubusercontent.com/hongson117/InfinitySideload-releases/main/app-updates.json",
-  "latest_app_release": "v0.1.0-b1108",
-  "latest_app_build": "1108"
+  "latest_app_release": "v0.1.0-b1109",
+  "latest_app_build": "1109"
 }
