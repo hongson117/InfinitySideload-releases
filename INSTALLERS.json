@@ -32,6 +32,16 @@
       "sha256": "fc80ae5353a67ef17fd211454a2b5f61fa665f68a5816775149283de42501621",
       "bytes": 23682300,
       "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1110/isl-linux-x86_64.tar.gz"
+    },
+    "ashell": {
+      "min_ios": "27.0",
+      "app_store_id": "1543537943",
+      "script": "install-ashell.sh",
+      "script_sha256": "0f514e226015e776fbaccbeccd69e8435817d63734c0975d1640903746892142",
+      "script_bytes": 1856,
+      "script_url": "https://raw.githubusercontent.com/hongson117/InfinitySideload-releases/main/install-ashell.sh",
+      "mirror_url": "https://fastly.jsdelivr.net/gh/hongson117/InfinitySideload-releases@main/install-ashell.sh",
+      "guide": "ASHELL.md"
     }
   },
   "self_update_feed": "https://raw.githubusercontent.com/hongson117/InfinitySideload-releases/main/app-updates.json",
