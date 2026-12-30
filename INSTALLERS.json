@@ -1,19 +1,19 @@
 {
-  "version": "v0.1.0-b1110",
+  "version": "v0.1.0-b1111",
   "app_version": "0.1.0",
-  "app_build": "1110",
+  "app_build": "1111",
   "packages": {
     "windows": {
       "file": "isl-windows.zip",
-      "sha256": "fad4764c645bf93da9d552f81b9abc1b6c3e76752f3b470fe8c137b5526fa30f",
-      "bytes": 23662625,
-      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1110/isl-windows.zip"
+      "sha256": "04d2add8640f0f2a05afb72bb6a7d6599140ed2155c9fe0ec5d7cfcfab32be3c",
+      "bytes": 23743905,
+      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1111/isl-windows.zip"
     },
     "macos": {
       "file": "isl-macos-universal.zip",
-      "sha256": "fd6d24bbd7906494f34c6b11fb316e1773e4e55d276609f02a4d766ae0063a06",
-      "bytes": 26960815,
-      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1110/isl-macos-universal.zip"
+      "sha256": "d23f0fe3303e7387dfca42309ce25c7ab027e94d04a92c07d7c0b3761289cb63",
+      "bytes": 27042146,
+      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1111/isl-macos-universal.zip"
     },
     "open_minis": {
       "min_ios": "27.0",
@@ -29,9 +29,9 @@
     },
     "linux": {
       "file": "isl-linux-x86_64.tar.gz",
-      "sha256": "fc80ae5353a67ef17fd211454a2b5f61fa665f68a5816775149283de42501621",
-      "bytes": 23682300,
-      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1110/isl-linux-x86_64.tar.gz"
+      "sha256": "94099611666739c20319902dd4bb26e527972648754360ab102a4a1a741f504d",
+      "bytes": 23763192,
+      "release_url": "https://github.com/hongson117/InfinitySideload-releases/releases/download/v0.1.0-b1111/isl-linux-x86_64.tar.gz"
     },
     "ashell": {
       "min_ios": "27.0",
@@ -45,6 +45,6 @@
     }
   },
   "self_update_feed": "https://raw.githubusercontent.com/hongson117/InfinitySideload-releases/main/app-updates.json",
-  "latest_app_release": "v0.1.0-b1110",
-  "latest_app_build": "1110"
+  "latest_app_release": "v0.1.0-b1111",
+  "latest_app_build": "1111"
 }
